@@ -1,0 +1,9 @@
+﻿# Copia este archivo como infra/entorno.ps1 (ignorado por git) y llena tus valores.
+# No lleva secretos: las contraseñas y el secreto JWT están en Secret Manager.
+$env:Path = "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin;$env:Path"
+$RA_PROYECTO = 'tu-proyecto-gcp'
+$RA_REGION = 'northamerica-south1'          # Querétaro (05-servicios-gcp.md §8.4)
+$RA_SERVICIO = 'm-ia'                       # nombre del servicio de Cloud Run (aparece en la liga)
+$RA_INSTANCIA_SQL = 'm-ia-db'
+$RA_CONEXION_SQL = "${RA_PROYECTO}:${RA_REGION}:${RA_INSTANCIA_SQL}"
+$RA_CUENTA_SERVICIO = "m-ia-api@$RA_PROYECTO.iam.gserviceaccount.com"

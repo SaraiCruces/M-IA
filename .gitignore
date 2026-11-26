@@ -41,3 +41,6 @@ desktop.ini
 
 # --- Claude Code: configuración local de cada máquina ---
 .claude/settings.local.json
+
+# --- Despliegue: configuración local (ID del proyecto de GCP) ---
+infra/entorno.ps1
