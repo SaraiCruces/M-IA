@@ -97,6 +97,23 @@ Adelanta la Fase 9 y la extiende a otros sistemas: sin transbordos accesibles en
 - [x] **F5-4 Respuesta hablada** con la síntesis de voz del navegador.
   *Hecho*: "Escuchar el resultado" en Resultados, y lectura automática si la búsqueda se pidió por voz: la recomendada con IAR, equipos y plan B; sin ruta segura, eso primero y las otras opciones.
 
+## Fase 4C — Presentación y diseño (D-29)
+
+Mejora estética de la PWA y páginas para presentar el proyecto. Las páginas del proyecto van en un menú aparte ("Proyecto"): quien planea un viaje no tiene que pasar por ellas. F4C-5 y F4C-6 se entregan ahora como **maqueta** y se vuelven funcionales después de la Fase 6.
+
+- [x] **F4C-1 Lista desplegable de estaciones**: el botón ▾ del buscador abre el catálogo agrupado por sistema; cada estación muestra el número o letra de su línea con su color oficial (GTFS) y el sistema. Al escribir, filtra.
+  *Aceptación*: navegable con teclado y lector de pantalla; el color nunca es la única señal (número o letra y nombre del sistema siempre visibles).
+  *Hecho (commit 1)*: `GET /lineas` (líneas con color, sin trazos); el botón ▾ con el campo vacío abre las 456 estaciones en cinco grupos por sistema, en orden alfabético, con ícono de sistema e insignias de línea; con una letra filtra por inicial (sin acentos) y desde dos letras usa el autocompletado, también con insignias. El texto de la insignia es negro o blanco según el fondo (≥ 4.5:1 con todos los colores del GTFS, probado); la línea sin color del GTFS va en gris.
+- [ ] **F4C-2 Lugares guardados y top 5 de destinos**: etiquetas Casa, Trabajo, Escuela y personalizadas; carrusel con los 5 destinos más buscados para elegirlos de un toque. Sólo en el dispositivo (D-29).
+  *Aceptación*: carrusel sin avance automático, con botones y teclado, y respeta `prefers-reduced-motion`; nada de esto sale del dispositivo.
+- [ ] **F4C-3 Página de inicio**: problemática (con cifras citadas en `docs/fuentes.md`), solución y acceso a "Planear mi viaje" (la planeación pasa a `/planear`).
+- [ ] **F4C-4 Sobre nosotros**: tarjetas de las 3 personas del equipo (nombre, rol, foto opcional). Esqueleto con datos de relleno marcados hasta recibir los reales.
+- [ ] **F4C-5 IA aplicada (maqueta)**: estructura y textos de cada técnica (estimador bayesiano, validación de fotos, voz, BigQuery ML como *prior*, costo $-\ln(1-p)$). *Funcional después de la Fase 6.*
+- [ ] **F4C-6 Dashboard (maqueta)**: top de estaciones con más fallas, fallas por día y franja, disponibilidad por sistema, con gráficas fijas marcadas "maqueta, datos ilustrativos"; no lee la base. *Funcional después de la Fase 6, con F7-1 y BigQuery.*
+- [ ] **F4C-7 Arquitectura GCP**: página estática con los diagramas de `docs/arquitectura/` (SVG, no Mermaid en la PWA), marcada "arquitectura planeada; hoy corre en modo local" hasta la Fase 6.
+- [ ] **F4C-8 Pulido estético general**: paleta, tipografía, encabezado con menú "Proyecto", íconos por sistema y tarjetas.
+  *Aceptación*: contraste AA y axe sin violaciones en todas las páginas; las pruebas e2e existentes siguen pasando.
+
 ## Fase 6 — Google Cloud
 
 - [ ] **F6-1 Abrir la prueba gratuita**, crear proyecto, presupuesto y alertas; habilitar APIs.

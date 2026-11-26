@@ -108,3 +108,26 @@ test('"Ver mapa" de una opción pinta sólo las líneas que usa, entre donde se 
   await expect(page.locator('path.tramo-transporte').first()).toBeAttached()
   await expect(page.locator('path.linea-red')).toHaveCount(0)
 })
+
+test('F4C-1: el botón ▾ despliega las estaciones por sistema con su línea, y cumple contraste', async ({ page }) => {
+  await page.addInitScript(() =>
+    localStorage.setItem('ra.perfil', JSON.stringify({ tipo_movilidad: 'silla_manual' })),
+  )
+  await page.goto('/')
+  await page.getByRole('button', { name: /Mostrar sugerencias de destino/ }).click()
+  const lista = page.getByRole('listbox')
+  await expect(lista.getByRole('group')).toHaveCount(5) // los cinco sistemas
+  await expect(lista.locator('xpath=ancestor::*[@data-trigger="ComboBox"]')).toHaveCSS('opacity', '1')
+  // La primera estación del Metro, visible sin desplazar la lista (en celular, desplazar la
+  // página cierra la lista). Lleva su línea en texto y la insignia con el color oficial.
+  const primera = lista.getByRole('group').first().getByRole('option').first()
+  await expect(primera).toHaveAccessibleName(/Metro · Línea /)
+  const insignia = primera.locator('[title^="Metro · Línea"]').first()
+  await expect(insignia).not.toHaveCSS('background-color', 'rgb(107, 114, 128)') // no es el gris "sin color"
+  const nombre = (await primera.locator('span.block').first().textContent())!
+  // Sólo la lista: con ella abierta, React Aria oculta el resto de la página a los lectores de
+  // pantalla (aria-hidden), y axe marca los enlaces .sr-only de fondo; no es de esta lista.
+  await sinViolacionesGraves(page, '[data-trigger="ComboBox"]')
+  await elegirOpcion(page, primera)
+  await expect(page.getByRole('combobox', { name: 'Destino' })).toHaveValue(nombre)
+})

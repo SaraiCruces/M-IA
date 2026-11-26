@@ -14,7 +14,8 @@ Es el proyecto de un **curso de cómputo en la nube** (especialización Data, ML
 
 - **2026-11-24**: Fases 0 a 3 terminadas. PostGIS con el GTFS de la CDMX, inventario DEMO del corredor L2–L3 (D-17, D-19), motor de rutas con `POST /rutas/plan` (D-20) y PWA usable en local (planear, perfil, resultados, detalle, ruta activa sin señal y estaciones).
 - **2026-11-25**: Fase 4 terminada (reportes con foto, validación, estimador bayesiano, corroboración y moderación). El plan de la Fase 5 (voz) está aprobado, pero antes va la **Fase 4B**: red completa (D-25) y otras opciones cuando no hay ruta segura (D-26).
-- **Fase 4B terminada** (salvo F4B-8, Voronoi, opcional). **Fase 5 (voz) terminada** en modo local (D-24). Siguiente: Fase 6 (Google Cloud) o el cierre de la demostración.
+- **Fase 4B terminada** (salvo F4B-8, Voronoi, opcional). **Fase 5 (voz) terminada** en modo local (D-24).
+- **2026-11-26**: en curso la **Fase 4C** (diseño y páginas del proyecto, D-29); F4C-1 hecha. Orden acordado: F4C-1, 2, 3, 4, 7 y 8 completas, y F4C-5 (IA aplicada) y F4C-6 (Dashboard) como maqueta; luego la Fase 6 (Google Cloud) y al final la 5 y la 6 funcionales.
 - F4B-1 a F4B-3 hechas: inventario DEMO de **toda la red** (Metro, Metrobús, Tren Ligero, Suburbano y El Insurgente; 456 estaciones), ramales del Metrobús y transbordos a pie entre sistemas. Tasqueña → Copilco ya tiene ruta (L2–L12–L3); **Popotla → Zapata** es ahora el caso de "sin ruta segura" (Popotla no tiene elevador según el GTFS). El Insurgente del GTFS 2026-08-28 sólo llega a Santa Fe: no conecta con el resto de la red.
 - Formato del entregable final para el profesor: **pendiente** (se decide al terminar; ver `docs/decisiones.md`, P-01).
 
@@ -140,6 +141,8 @@ mapaUsuarios/
 - Los mapas (`componentes/Mapas.tsx`, Leaflet + OSM) se cargan con `React.lazy` y en Vitest se sustituyen por un doble; se prueban en Playwright. La vista de lista es siempre equivalente.
 - Identidad (D-23): `api/cliente.ts` crea el usuario anónimo la primera vez (`ra.token` en localStorage) y lo renueva ante un 401. La moderación usa otro token (`ra.token-moderacion`).
 - `BuscadorLugar`: `allowsCustomValue` e ignorar `onSelectionChange(null)` evitan que una respuesta tardía del autocompletado borre lo elegido; no los quites.
+- `BuscadorLugar` (F4C-1): con menos de 2 letras muestra el catálogo de `/estaciones` agrupado por sistema (`ListBoxSection`); desde 2 letras, `/lugares`. No dejes secciones vacías (React Aria deja de mostrar el estado vacío). Las insignias son `componentes/InsigniaLinea.tsx` (decorativas: la línea va también en texto) y los cálculos de color y nombre, `util/lineas.ts`; los colores vienen de `GET /lineas`.
+- React Aria abre el popover del buscador con opacidad 0 unos 600 ms: en Playwright usa `elegirOpcion` de `e2e/utilidades.ts`, que espera a que se vea. Con la lista abierta, axe marca `aria-hidden-focus` en el fondo (React Aria lo oculta); analiza sólo la lista con `sinViolacionesGraves(page, '[data-trigger="ComboBox"]')`.
 - Las pruebas e2e de reportes modifican la base: corren sólo en el proyecto "escritorio" y reinician la demo antes y después (`e2e/preparacion.ts`).
 - Pruebas: `src/pruebas/api-simulada.ts` (MSW) responde con salidas reales del backend guardadas en `src/pruebas/datos/`; si cambia el contrato, vuelve a capturarlas (tras `aplicar_escenario_demo.py flujo1 --reiniciar` y 60 s, que es la caché de estados). `plan-sin-ruta.json` es Terminal Aérea → Lechería (trae los tres tipos de otra opción); `estaciones.json` es una muestra de los cinco sistemas.
 
@@ -214,7 +217,7 @@ npm run lint                 # oxlint
 npm run build                # tsc -b + build de producción con service worker (dist/)
 npm run api:tipos            # regenera src/api/esquema.d.ts desde el OpenAPI de FastAPI (tras cambiar un contrato)
 npm run build && npx vite preview --host 127.0.0.1 --port 4173   # versión de producción (con /api hacia FastAPI)
-ngrok http 4173              # túnel público para compartir la demo; la URL sale en http://127.0.0.1:4040 (requiere backend y preview arriba)
+ngrok http 127.0.0.1:4173 --url=https://<dominio-fijo>.ngrok-free.dev   # túnel público con el dominio fijo de la cuenta; con sólo "4173" ngrok usa ::1 y da 502 (requiere backend y preview arriba)
 npm run e2e                  # Playwright: levanta backend + `vite preview`; requiere PostGIS con datos (reaplica el escenario flujo1)
 npx playwright test e2e/teclado.spec.ts --project=escritorio   # una sola prueba en navegador
 ```

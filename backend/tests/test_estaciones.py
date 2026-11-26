@@ -7,7 +7,11 @@ from app.adaptadores.fabrica import RUTA_LUGARES
 from app.adaptadores.local.geocodificador import GeocodificadorLocal, leer_lugares, normalizar
 from app.dominio import estaciones as est
 from app.main import app
-from app.modulos.estaciones.endpoints import obtener_catalogo, obtener_geocodificador
+from app.modulos.estaciones.endpoints import (
+    obtener_catalogo,
+    obtener_geocodificador,
+    obtener_lineas,
+)
 from app.modulos.rutas.endpoints import obtener_servicio_rutas
 from app.modulos.rutas.servicio import ServicioRutas
 from tests.red_motor_juguete import AHORA, construir_red, estados_ok, falla
@@ -110,6 +114,13 @@ def test_sin_estado_es_con_fallas_no_accesible():
 
 # --------------------------------------------------------------------------- endpoints
 
+LINEAS = (
+    {"route_id": "M2", "sistema": "METRO", "nombre": "2", "nombre_largo": "Línea 2",
+     "color": "#0071C1", "trazos": [[(19.43, -99.13), (19.34, -99.14)]]},
+    {"route_id": "MB4", "sistema": "METROBUS", "nombre": "4", "nombre_largo": None,
+     "color": None, "trazos": []},
+)  # fmt: skip
+
 
 @pytest.fixture
 def cliente(geo):
@@ -119,6 +130,7 @@ def cliente(geo):
         obtener_servicio_rutas: lambda: servicio,
         obtener_catalogo: lambda: CATALOGO,
         obtener_geocodificador: lambda: geo,
+        obtener_lineas: lambda: LINEAS,
     })  # fmt: skip
     try:
         yield TestClient(app)
@@ -155,3 +167,13 @@ def test_get_estado_de_estacion(cliente):
     assert cuerpo["accesibilidad"] == "ACCESIBLE"
     assert [e["codigo"] for e in cuerpo["equipos"]] == ["E-A1"]
     assert cliente.get("/estaciones/NO-EXISTE/estado").status_code == 404
+
+
+def test_get_lineas_sin_trazos(cliente):
+    """F4C-1: el buscador recibe número, sistema y color, pero no las polilíneas."""
+    cuerpo = cliente.get("/lineas").json()
+    assert [(x["sistema"], x["nombre"], x["color"]) for x in cuerpo] == [
+        ("METRO", "2", "#0071C1"),
+        ("METROBUS", "4", None),  # sin color en el GTFS: la PWA usa un gris con el número
+    ]
+    assert all("trazos" not in x for x in cuerpo)

@@ -94,12 +94,15 @@ Catalogo = Annotated[tuple[est.EstacionResumen, ...], Depends(obtener_catalogo)]
 Servicio = Annotated[ServicioRutas, Depends(obtener_servicio_rutas)]
 
 
-class LineaSalida(BaseModel):
+class LineaResumen(BaseModel):
     route_id: str
     sistema: Sistema
     nombre: str
     nombre_largo: str | None
-    color: str | None
+    color: str | None = Field(description="Color oficial del GTFS (#RRGGBB) o null si no trae")
+
+
+class LineaSalida(LineaResumen):
     trazos: list[list[tuple[float, float]]] = Field(description="Polilíneas (lat, lon)")
 
 
@@ -121,6 +124,16 @@ def obtener_lineas() -> tuple[dict, ...]:
 
 
 Lineas = Annotated[tuple[dict, ...], Depends(obtener_lineas)]
+
+
+@router.get("/lineas", response_model=list[LineaResumen], tags=["estaciones"])
+def lineas_resumen(lineas: Lineas) -> list[LineaResumen]:
+    """Líneas con su número o letra y color oficial, **sin trazos** (F4C-1).
+
+    Es lo que necesita el buscador para pintar la insignia de cada estación; `/red` trae
+    además todas las polilíneas y pesa decenas de veces más. Una estación se liga a su
+    línea por (sistema, nombre): el número "4" existe en el Metro y en el Metrobús."""
+    return [LineaResumen(**{k: v for k, v in ln.items() if k != "trazos"}) for ln in lineas]
 
 
 @router.get("/red", response_model=RedSalida, tags=["estaciones"])

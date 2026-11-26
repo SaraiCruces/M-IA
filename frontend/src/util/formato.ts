@@ -44,6 +44,9 @@ export const NOMBRE_TIPO_EQUIPO: Record<string, string> = {
   ACCESO_A_NIVEL: 'Acceso a nivel',
 }
 
+/** Orden en que se presentan los sistemas en listas y filtros. */
+export const SISTEMAS = ['METRO', 'METROBUS', 'TREN_LIGERO', 'TREN_SUBURBANO', 'TREN_INTERURBANO'] as const
+
 export const NOMBRE_SISTEMA: Record<string, string> = {
   METRO: 'Metro',
   METROBUS: 'Metrobús',

@@ -23,6 +23,7 @@ export type ReporteModeracion = Esquemas['ReporteModeracion']
 export type TipoProblema = ReporteEntrada['tipo_problema']
 export type Yo = Esquemas['YoSalida']
 export type Linea = Esquemas['LineaSalida']
+export type LineaResumen = Esquemas['LineaResumen']
 export type Red = Esquemas['RedSalida']
 export type ConsultaVoz = Esquemas['ConsultaVoz']
 export type ContextoVoz = Esquemas['ContextoVoz']
@@ -125,6 +126,7 @@ export const api = {
     solicitar<Lugar[]>(`/lugares?q=${encodeURIComponent(q)}`, { signal }),
   estaciones: () => solicitar<CatalogoEstaciones>('/estaciones'),
   red: () => solicitar<Red>('/red'),
+  lineas: () => solicitar<LineaResumen[]>('/lineas'),
   estadoEstacion: (clave: string) =>
     solicitar<EstadoEstacion>(`/estaciones/${encodeURIComponent(clave)}/estado`),
   planear: (peticion: PeticionPlan) => solicitar<RespuestaPlan>('/rutas/plan', json(peticion)),

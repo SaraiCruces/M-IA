@@ -4,6 +4,7 @@ import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 import estaciones from './datos/estaciones.json'
 import estadoZocalo from './datos/estado-zocalo.json'
+import lineas from './datos/lineas.json'
 import lugaresMuseo from './datos/lugares-museo.json'
 import lugaresTasquena from './datos/lugares-tasquena.json'
 import perfiles from './datos/perfiles.json'
@@ -15,7 +16,7 @@ import vozFaltaOrigen from './datos/voz-falta-origen.json'
 import vozListo from './datos/voz-listo.json'
 
 export const datos = {
-  red, estaciones, estadoZocalo, lugaresMuseo, lugaresTasquena, perfiles, planFlujo1, planSinRuta,
+  red, lineas, estaciones, estadoZocalo, lugaresMuseo, lugaresTasquena, perfiles, planFlujo1, planSinRuta,
   vozListo, vozAclaracion, vozFaltaOrigen,
 }
 
@@ -32,6 +33,7 @@ export const manejadores = [
   }),
   http.get('*/api/estaciones', () => HttpResponse.json(estaciones)),
   http.get('*/api/red', () => HttpResponse.json(red)),
+  http.get('*/api/lineas', () => HttpResponse.json(lineas)),
   http.get('*/api/estaciones/:clave/estado', () => HttpResponse.json(estadoZocalo)),
   // Voz (F5): "Viaducto" es ambiguo (Metro / Metrobús); sólo contexto = se eligió una opción en
   // pantalla y falta el origen; cualquier otra frase (o audio) queda lista (flujo 1).

@@ -159,7 +159,7 @@ cd frontend && npm run build && npx vite preview --host 127.0.0.1 --port 4173
 ### 3.10 Opcionales
 
 - **Token de moderación** (para entrar a la consola de Moderación): `backend/.venv/Scripts/python data/scripts/crear_moderador_dev.py`.
-- **Compartir por internet con ngrok:** instalar ngrok, iniciar sesión (`ngrok config add-authtoken <token>` lo hace la persona, con su cuenta) y, con la API y el preview arriba, `ngrok http 4173`. La URL pública aparece en http://127.0.0.1:4040. Vite ya permite los dominios de ngrok (`frontend/vite.config.ts`).
+- **Compartir por internet con ngrok:** instalar ngrok, iniciar sesión (`ngrok config add-authtoken <token>` lo hace la persona, con su cuenta) y, con la API y el preview arriba, `ngrok http 127.0.0.1:4173 --url=https://<dominio-fijo>.ngrok-free.dev`. El dominio fijo (gratuito, uno por cuenta) está en el panel de ngrok, en **Domains**; con él la liga no cambia entre sesiones. Usa `127.0.0.1`, no sólo `4173`: ngrok resolvería `localhost` a `::1` y el preview, que escucha en IPv4, respondería 502. La URL también aparece en http://127.0.0.1:4040. Vite ya permite los dominios de ngrok (`frontend/vite.config.ts`).
 - **GitHub CLI** para subir cambios: `gh auth login` lo hace la persona. Sube commits sólo cuando ella lo pida.
 
 ## 4. Problemas comunes

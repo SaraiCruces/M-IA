@@ -48,6 +48,32 @@
     }
    }
   },
+  "/lineas": {
+   "get": {
+    "tags": [
+     "estaciones"
+    ],
+    "summary": "Lineas Resumen",
+    "description": "Líneas con su número o letra y color oficial, **sin trazos** (F4C-1).\n\nEs lo que necesita el buscador para pintar la insignia de cada estación; `/red` trae\nademás todas las polilíneas y pesa decenas de veces más. Una estación se liga a su\nlínea por (sistema, nombre): el número \"4\" existe en el Metro y en el Metrobús.",
+    "operationId": "lineas_resumen_lineas_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/LineaResumen"
+         },
+         "type": "array",
+         "title": "Response Lineas Resumen Lineas Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/red": {
    "get": {
     "tags": [
@@ -1600,6 +1626,61 @@
     "type": "object",
     "title": "HTTPValidationError"
    },
+   "LineaResumen": {
+    "properties": {
+     "route_id": {
+      "type": "string",
+      "title": "Route Id"
+     },
+     "sistema": {
+      "type": "string",
+      "enum": [
+       "METRO",
+       "METROBUS",
+       "TREN_LIGERO",
+       "TREN_SUBURBANO",
+       "TREN_INTERURBANO"
+      ],
+      "title": "Sistema"
+     },
+     "nombre": {
+      "type": "string",
+      "title": "Nombre"
+     },
+     "nombre_largo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nombre Largo"
+     },
+     "color": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Color",
+      "description": "Color oficial del GTFS (#RRGGBB) o null si no trae"
+     }
+    },
+    "type": "object",
+    "required": [
+     "route_id",
+     "sistema",
+     "nombre",
+     "nombre_largo",
+     "color"
+    ],
+    "title": "LineaResumen"
+   },
    "LineaSalida": {
     "properties": {
      "route_id": {
@@ -1641,7 +1722,8 @@
         "type": "null"
        }
       ],
-      "title": "Color"
+      "title": "Color",
+      "description": "Color oficial del GTFS (#RRGGBB) o null si no trae"
      },
      "trazos": {
       "items": {

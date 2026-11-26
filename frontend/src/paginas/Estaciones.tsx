@@ -4,9 +4,10 @@ import { lazy, Suspense, useState } from 'react'
 import { Checkbox, CheckboxGroup, Label } from 'react-aria-components'
 import { api, type Accesibilidad, type Estacion, type Linea } from '../api/cliente'
 import { AvisoDemo } from '../componentes/AvisoDemo'
+import { nombreLinea } from '../util/lineas'
 import { SelectorVista, type Vista } from '../componentes/SelectorVista'
 import { Estado, SIMBOLO_EQUIPO, SIMBOLO_ESTACION } from '../componentes/Simbolo'
-import { haceCuanto, NOMBRE_SISTEMA } from '../util/formato'
+import { haceCuanto, NOMBRE_SISTEMA, SISTEMAS } from '../util/formato'
 
 const MapaEstaciones = lazy(() =>
   import('../componentes/Mapas').then((m) => ({ default: m.MapaEstaciones })),
@@ -14,7 +15,6 @@ const MapaEstaciones = lazy(() =>
 
 const ORDEN: Accesibilidad[] = ['CON_FALLAS', 'ACCESIBLE', 'NO_ACCESIBLE', 'SIN_DATOS']
 
-const SISTEMAS = ['METRO', 'METROBUS', 'TREN_LIGERO', 'TREN_SUBURBANO', 'TREN_INTERURBANO'] as const
 
 const casilla =
   'flex min-h-11 cursor-pointer items-center gap-2 data-[focus-visible]:outline-3 data-[focus-visible]:outline-[var(--color-foco)]'
@@ -57,11 +57,6 @@ function FiltroSistemas({
 }
 
 /** "2" -> "Línea 2", "A" -> "Línea A", "L12" -> "Línea 12"; otros (p. ej. "SL01") tal cual. */
-function nombreLinea(nombre: string): string {
-  const m = /^L?(\d+|[A-Z])$/.exec(nombre)
-  return m ? `Línea ${m[1]}` : nombre
-}
-
 /** Leyenda en texto de las líneas visibles: equivale a lo que muestran los colores del mapa. */
 function LeyendaLineas({ lineas }: { lineas: Linea[] }) {
   return (

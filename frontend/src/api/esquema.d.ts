@@ -27,6 +27,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/lineas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lineas Resumen
+         * @description Líneas con su número o letra y color oficial, **sin trazos** (F4C-1).
+         *
+         *     Es lo que necesita el buscador para pintar la insignia de cada estación; `/red` trae
+         *     además todas las polilíneas y pesa decenas de veces más. Una estación se liga a su
+         *     línea por (sistema, nombre): el número "4" existe en el Metro y en el Metrobús.
+         */
+        get: operations["lineas_resumen_lineas_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/red": {
         parameters: {
             query?: never;
@@ -628,6 +652,25 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** LineaResumen */
+        LineaResumen: {
+            /** Route Id */
+            route_id: string;
+            /**
+             * Sistema
+             * @enum {string}
+             */
+            sistema: "METRO" | "METROBUS" | "TREN_LIGERO" | "TREN_SUBURBANO" | "TREN_INTERURBANO";
+            /** Nombre */
+            nombre: string;
+            /** Nombre Largo */
+            nombre_largo: string | null;
+            /**
+             * Color
+             * @description Color oficial del GTFS (#RRGGBB) o null si no trae
+             */
+            color: string | null;
+        };
         /** LineaSalida */
         LineaSalida: {
             /** Route Id */
@@ -641,7 +684,10 @@ export interface components {
             nombre: string;
             /** Nombre Largo */
             nombre_largo: string | null;
-            /** Color */
+            /**
+             * Color
+             * @description Color oficial del GTFS (#RRGGBB) o null si no trae
+             */
             color: string | null;
             /**
              * Trazos
@@ -1131,6 +1177,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    lineas_resumen_lineas_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LineaResumen"][];
                 };
             };
         };

@@ -80,6 +80,60 @@ describe('Perfil (F3-2)', () => {
   })
 })
 
+describe('Lista desplegable de estaciones (F4C-1)', () => {
+  it('el botón ▾ con el campo vacío muestra las estaciones agrupadas por sistema, con su línea en texto', async () => {
+    localStorage.setItem('ra.perfil', PERFIL_SILLA)
+    renderizarApp()
+    await userEvent.click(screen.getByRole('button', { name: /Mostrar sugerencias de origen/ }))
+    const lista = await screen.findByRole('listbox')
+    // Un grupo por sistema, en el orden de siempre, nombrado por su encabezado.
+    const grupos = await waitFor(() => {
+      const g = within(lista).getAllByRole('group')
+      expect(g).toHaveLength(5)
+      return g
+    })
+    expect(grupos.map((g) => g.firstElementChild?.textContent)).toEqual([
+      'Metro', 'Metrobús', 'Tren Ligero', 'Tren Suburbano', 'Tren El Insurgente',
+    ])
+    // El color de la insignia no es la única señal: el nombre accesible dice sistema y líneas.
+    const balderas = within(grupos[0]).getByRole('option', { name: /Balderas/ })
+    expect(balderas).toHaveAccessibleName(/Metro · Línea 1, 3/)
+    expect(balderas.querySelectorAll('[aria-hidden="true"][title]')).toHaveLength(2)
+    // Orden alfabético dentro del sistema.
+    const metro = within(grupos[0]).getAllByRole('option').map((o) => o.textContent)
+    expect(metro[0]).toMatch(/Acatitla/)
+
+    await userEvent.click(balderas)
+    expect(screen.getByRole('combobox', { name: 'Origen' })).toHaveValue('Balderas')
+  })
+
+  it('con una letra muestra sólo las estaciones que empiezan así, sin acentos', async () => {
+    localStorage.setItem('ra.perfil', PERFIL_SILLA)
+    renderizarApp()
+    await userEvent.type(screen.getByRole('combobox', { name: 'Destino' }), 'z')
+    const lista = await screen.findByRole('listbox')
+    await waitFor(() => expect(within(lista).getAllByRole('option').map((o) => o.textContent)).toEqual([
+      expect.stringMatching(/^.*Zócalo/),
+    ]))
+  })
+
+  it('las estaciones del autocompletado también llevan su insignia de línea', async () => {
+    localStorage.setItem('ra.perfil', PERFIL_SILLA)
+    renderizarApp()
+    await userEvent.type(screen.getByRole('combobox', { name: 'Origen' }), 'tasque')
+    const opcion = await screen.findByRole('option', { name: /^Tasqueña.*Tren Ligero/ })
+    await waitFor(() => expect(opcion.querySelector('[title="Tren Ligero · Línea 1"]')).not.toBeNull())
+  })
+
+  it('la lista abierta no tiene violaciones graves de accesibilidad', async () => {
+    localStorage.setItem('ra.perfil', PERFIL_SILLA)
+    const { container } = renderizarApp()
+    await userEvent.click(screen.getByRole('button', { name: /Mostrar sugerencias de origen/ }))
+    await screen.findByRole('option', { name: /Balderas/ })
+    expect(await violacionesGraves(container.ownerDocument.body)).toEqual([])
+  })
+})
+
 describe('Búsqueda y resultados (F3-1, F3-4)', () => {
   it('flujo 1 completo: buscar, ver alternativas, descartada y detalle', async () => {
     localStorage.setItem('ra.perfil', PERFIL_SILLA)
