@@ -29,6 +29,7 @@ gcloud run deploy $RA_SERVICIO `
   --region $RA_REGION `
   --source $raiz `
   --service-account "$RA_CUENTA_SERVICIO" `
+  --build-service-account "projects/$RA_PROYECTO/serviceAccounts/$RA_CUENTA_CONSTRUCCION" `
   --add-cloudsql-instances $RA_CONEXION_SQL `
   --set-secrets "RA_BD_URL=ra-bd-url:latest,RA_JWT_SECRETO=ra-jwt-secreto:latest" `
   --set-env-vars "RA_MODO=local" `

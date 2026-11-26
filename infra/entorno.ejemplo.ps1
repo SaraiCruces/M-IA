@@ -6,4 +6,5 @@ $RA_REGION = 'northamerica-south1'          # Querétaro (05-servicios-gcp.md §
 $RA_SERVICIO = 'm-ia'                       # nombre del servicio de Cloud Run (aparece en la liga)
 $RA_INSTANCIA_SQL = 'm-ia-db'
 $RA_CONEXION_SQL = "${RA_PROYECTO}:${RA_REGION}:${RA_INSTANCIA_SQL}"
-$RA_CUENTA_SERVICIO = "m-ia-api@$RA_PROYECTO.iam.gserviceaccount.com"
+$RA_CUENTA_SERVICIO = "m-ia-api@$RA_PROYECTO.iam.gserviceaccount.com"     # con la que corre la app
+$RA_CUENTA_CONSTRUCCION = "m-ia-build@$RA_PROYECTO.iam.gserviceaccount.com" # con la que construye Cloud Build
