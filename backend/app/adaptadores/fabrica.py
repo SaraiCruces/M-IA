@@ -69,7 +69,7 @@ def bus():
     if obtener_configuracion().modo == "local":
         from app.adaptadores.local.bus import BusEnProceso
 
-        return BusEnProceso()
+        return BusEnProceso(sincrono=obtener_configuracion().bus_sincrono)
     raise AdaptadorNoDisponibleError("BusEventos (Pub/Sub) para RA_MODO=gcp llega en la Fase 6.")
 
 

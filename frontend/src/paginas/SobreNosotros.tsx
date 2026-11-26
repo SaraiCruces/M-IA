@@ -45,7 +45,6 @@ export function SobreNosotros() {
               <p className="text-texto-suave">{p.rol}</p>
               <a
                 href={`https://www.instagram.com/${p.instagram}/`}
-                aria-label={`Instagram de ${p.nombre} (@${p.instagram})`}
                 className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-300 px-4 text-marca no-underline hover:bg-blue-50"
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
@@ -53,7 +52,11 @@ export function SobreNosotros() {
                   <circle cx="12" cy="12" r="4" />
                   <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
                 </svg>
-                @{p.instagram}
+                {/* El nombre accesible empieza con lo que se ve (WCAG 2.5.3: con control por voz se
+                    dice "@saricruces"); el contexto va después, sólo para lectores de pantalla. */}
+                <span>
+                  @{p.instagram} <span className="sr-only">en Instagram, de {p.nombre}</span>
+                </span>
               </a>
             </li>
           ))}

@@ -86,6 +86,14 @@ class Configuracion(BaseSettings):
     # (RA_MODO=local, F5-2): permite probar la voz con el micrófono sin Speech-to-Text.
     voz_frase_demo: str = "Quiero ir de Tasqueña al Museo de la Ciudad de México sin transbordos"
 
+    # Bus en proceso síncrono: cada evento se procesa dentro de la petición que lo publica.
+    # En Cloud Run (6A) es obligatorio: la CPU sólo se asigna mientras se atiende una petición,
+    # y el hilo de fondo del bus asíncrono quedaba sin CPU, así que un reporte validado no
+    # cambiaba el estado del equipo (lo detectó la e2e del flujo 2 contra la nube). Cuesta unos
+    # cientos de ms en POST /reportes. Con Pub/Sub (6B-4) cada evento llega como su propia
+    # petición y deja de hacer falta.
+    bus_sincrono: bool = False
+
     # Carpeta del AlmacenEvidencias local (ignorada por git: puede contener fotos con rostros).
     almacen_local: Path = _RAIZ_REPO / "backend" / "almacen_local"
 

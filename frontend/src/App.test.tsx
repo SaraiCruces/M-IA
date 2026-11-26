@@ -96,7 +96,7 @@ describe('Páginas del proyecto y menú (F4C-3 a F4C-8, D-29)', () => {
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
       'Sarai Buenrostro Cruces', 'Leslie Gonzalez Hernandez', 'Mariana Alejandra Lopez Ramirez',
     ])
-    const ig = screen.getByRole('link', { name: 'Instagram de Sarai Buenrostro Cruces (@saricruces)' })
+    const ig = screen.getByRole('link', { name: '@saricruces en Instagram, de Sarai Buenrostro Cruces' })
     expect(ig).toHaveAttribute('href', 'https://www.instagram.com/saricruces/')
     expect(screen.queryByText(/Datos de relleno/)).not.toBeInTheDocument()
   })
