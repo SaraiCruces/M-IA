@@ -1,10 +1,18 @@
-// Sobre nosotros (F4C-4). Esqueleto con datos de relleno, marcados como tales, hasta recibir
-// los datos reales del equipo. El repositorio es público: sólo lo que el equipo quiera mostrar.
+// Sobre nosotros (F4C-4). Datos que el equipo decidió publicar: nombre, rol e Instagram.
+// Las ligas de Instagram van sin los parámetros de rastreo con que se comparten (?gwpx=…).
 const EQUIPO = [
-  { nombre: 'Integrante 1', rol: 'Rol por definir', iniciales: 'I1' },
-  { nombre: 'Integrante 2', rol: 'Rol por definir', iniciales: 'I2' },
-  { nombre: 'Integrante 3', rol: 'Rol por definir', iniciales: 'I3' },
+  {
+    nombre: 'Sarai Buenrostro Cruces',
+    rol: 'Arquitectura de nube e ingeniería de IA',
+    iniciales: 'SB',
+    instagram: 'saricruces',
+  },
+  { nombre: 'Leslie Gonzalez Hernandez', rol: 'Desarrollo frontend', iniciales: 'LG', instagram: 'leslie_dne' },
+  { nombre: 'Mariana Alejandra Lopez Ramirez', rol: 'Desarrollo backend', iniciales: 'ML', instagram: 'super.alee' },
 ]
+
+/** Repositorio público del proyecto. */
+const REPOSITORIO = 'https://github.com/SaraiCruces/M-IA'
 
 export function SobreNosotros() {
   return (
@@ -18,10 +26,6 @@ export function SobreNosotros() {
       <p className="mt-2 max-w-3xl">
         Es el proyecto final de un curso de cómputo en la nube, en la especialización de Data, Machine Learning e
         Inteligencia Artificial en Google Cloud.
-      </p>
-
-      <p className="mt-6 rounded-lg border border-amber-300 bg-amber-50 p-3">
-        <strong>Datos de relleno:</strong> los nombres y roles se sustituirán por los del equipo.
       </p>
 
       <section aria-labelledby="titulo-equipo" className="mt-6">
@@ -39,6 +43,18 @@ export function SobreNosotros() {
               </span>
               <h3 className="mt-4 text-lg font-semibold">{p.nombre}</h3>
               <p className="text-texto-suave">{p.rol}</p>
+              <a
+                href={`https://www.instagram.com/${p.instagram}/`}
+                aria-label={`Instagram de ${p.nombre} (@${p.instagram})`}
+                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-300 px-4 text-marca no-underline hover:bg-blue-50"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                @{p.instagram}
+              </a>
             </li>
           ))}
         </ul>
@@ -51,15 +67,15 @@ export function SobreNosotros() {
         <ul className="mt-4 list-disc space-y-2 pl-5">
           <li>
             Código abierto en{' '}
-            <a className="text-marca underline" href="https://github.com/Abraham-Buenrostro-Cruces/M-IA">
-              github.com/Abraham-Buenrostro-Cruces/M-IA
+            <a className="text-marca underline" href={REPOSITORIO}>
+              {REPOSITORIO.replace('https://', '')}
             </a>
             .
           </li>
           <li>Backend en Python (FastAPI, PostGIS, NetworkX); PWA en React y TypeScript.</li>
           <li>
-            Diseñado para Google Cloud: Cloud Run, Cloud SQL, Pub/Sub, BigQuery ML, Vertex AI, Vision y Speech-to-Text.
-            Hoy corre en modo local con adaptadores simulados.
+            Publicado en Google Cloud (Cloud Run y Cloud SQL en Querétaro). Diseñado para sumar Pub/Sub, BigQuery ML,
+            Vertex AI, Vision y Speech-to-Text; por ahora la voz y el análisis de fotos son simulados.
           </li>
         </ul>
       </section>

@@ -6,7 +6,7 @@
 
 **M-IA** es una PWA de planificación de viajes accesibles en el transporte público de la CDMX (Metro, Metrobús, Tren Ligero, Tren Suburbano y Tren El Insurgente) para personas con movilidad reducida, sobre todo usuarias de silla de ruedas. Optimiza la **probabilidad de llegar sin barreras**; el tiempo es secundario. Es el proyecto de un curso de cómputo en la nube (Google Cloud), con tono académico de maestría.
 
-- Repositorio público: https://github.com/Abraham-Buenrostro-Cruces/M-IA (rama `main`).
+- Repositorio público: https://github.com/SaraiCruces/M-IA (rama `main`).
 - Backend: Python 3.12 + FastAPI + PostGIS (Docker). Frontend: React + TypeScript + Vite (PWA).
 - Todo corre en **modo local** (`RA_MODO=local`): los servicios de IA y nube están simulados con adaptadores; aún no hay cuenta de Google Cloud.
 - El inventario de elevadores y rampas es **de demostración** y los estados de los equipos son **sintéticos** (se dice en la app). Las estaciones, líneas y su accesibilidad general vienen del GTFS oficial.
@@ -32,7 +32,7 @@ En Windows, si faltan: `winget install Git.Git`, `winget install Python.Python.3
 Dentro de la carpeta vacía donde se abrió Claude:
 
 ```bash
-git clone https://github.com/Abraham-Buenrostro-Cruces/M-IA.git .
+git clone https://github.com/SaraiCruces/M-IA.git .
 ```
 
 (Si la carpeta no está vacía, clona en `M-IA/` y trabaja dentro de ella.)

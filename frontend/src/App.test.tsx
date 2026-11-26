@@ -86,10 +86,19 @@ describe('Páginas del proyecto y menú (F4C-3 a F4C-8, D-29)', () => {
     ['/ia', /Maqueta:/],
     ['/dashboard', /Maqueta, datos ilustrativos:/],
     ['/arquitectura', /Arquitectura planeada:/],
-    ['/nosotros', /Datos de relleno:/],
   ])('%s avisa que no es definitivo', (ruta, aviso) => {
     renderizarApp(ruta)
     expect(screen.getByText(aviso)).toBeInTheDocument()
+  })
+
+  it('Sobre nosotros presenta al equipo con su Instagram, sin parámetros de rastreo', () => {
+    renderizarApp('/nosotros')
+    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+      'Sarai Buenrostro Cruces', 'Leslie Gonzalez Hernandez', 'Mariana Alejandra Lopez Ramirez',
+    ])
+    const ig = screen.getByRole('link', { name: 'Instagram de Sarai Buenrostro Cruces (@saricruces)' })
+    expect(ig).toHaveAttribute('href', 'https://www.instagram.com/saricruces/')
+    expect(screen.queryByText(/Datos de relleno/)).not.toBeInTheDocument()
   })
 
   it('cada gráfica del dashboard tiene su tabla equivalente', async () => {
