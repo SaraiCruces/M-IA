@@ -33,6 +33,8 @@ Consultadas el 24 de noviembre de 2026. Los datos que cambian con el tiempo (ser
 
 - CNDH, con datos del Censo de Población y Vivienda 2020 (6.18 millones de personas con discapacidad; dificultad más común: caminar, subir o bajar): https://www.cndh.org.mx/sites/default/files/documentos/2022-02/Violencia_Personas_Discapacidad_1.pdf
 - INEGI — Estadísticas a propósito del Día Internacional de las Personas con Discapacidad (2024): https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2024/EAP_PCD24.pdf
+- INEGI — Censo de Población y Vivienda 2020, presentación de resultados de la Ciudad de México (consultada el 26 nov 2026). Cifras usadas en la página de inicio de la PWA (F4C-3): p. 53, 493 589 personas con discapacidad (5.4 % de 9 209 944); 1 703 827 (18.5 %) si se suman limitación y problema o condición mental; p. 55, 44.6 % de las personas con discapacidad tiene 60–84 años y 10.6 % 85 o más (55.2 % de 60 años o más); p. 56, 49.5 % tiene discapacidad para caminar, subir o bajar: https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/cpv2020_pres_res_cdmx.pdf
+- Cifra propia, del GTFS de la CDMX publicado el 2026-08-28 (ver D-19 y D-25): 119 de las 195 paradas del Metro no están marcadas como accesibles (`wheelchair_boarding` distinto de 1).
 
 ## Marco legal
 

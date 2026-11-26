@@ -3,7 +3,12 @@ import { expect, test } from '@playwright/test'
 import { elegirOpcion, prepararFlujo1, sinViolacionesGraves } from './utilidades'
 
 const PAGINAS: [string, string | RegExp][] = [
-  ['/', 'Planea un viaje accesible'],
+  ['/', /Llegar sin barreras/],
+  ['/planear', 'Planea un viaje accesible'],
+  ['/ia', 'IA aplicada'],
+  ['/dashboard', 'Dashboard de accesibilidad'],
+  ['/arquitectura', 'Arquitectura en Google Cloud'],
+  ['/nosotros', 'Sobre nosotros'],
   ['/perfil', 'Mi perfil de movilidad'],
   ['/resultados', /Rutas de Tasqueña/],
   ['/ruta/1', /Opción 1/],
@@ -50,7 +55,7 @@ test('sin ruta segura: lo dice primero y ofrece la ruta con asistencia al final 
   await page.addInitScript(() =>
     localStorage.setItem('ra.perfil', JSON.stringify({ tipo_movilidad: 'silla_manual' })),
   )
-  await page.goto('/')
+  await page.goto('/planear')
   // Con la red completa (D-25), Tasqueña → Copilco ya tiene ruta por la Línea 12. Popotla
   // sigue sin elevador según el GTFS (D-19) y no hay otra estación accesible a 800 m.
   await page.getByRole('combobox', { name: 'Origen' }).fill('popotla')
@@ -113,7 +118,7 @@ test('F4C-1: el botón ▾ despliega las estaciones por sistema con su línea, y
   await page.addInitScript(() =>
     localStorage.setItem('ra.perfil', JSON.stringify({ tipo_movilidad: 'silla_manual' })),
   )
-  await page.goto('/')
+  await page.goto('/planear')
   await page.getByRole('button', { name: /Mostrar sugerencias de destino/ }).click()
   const lista = page.getByRole('listbox')
   await expect(lista.getByRole('group')).toHaveCount(5) // los cinco sistemas

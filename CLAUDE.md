@@ -15,7 +15,7 @@ Es el proyecto de un **curso de cómputo en la nube** (especialización Data, ML
 - **2026-11-24**: Fases 0 a 3 terminadas. PostGIS con el GTFS de la CDMX, inventario DEMO del corredor L2–L3 (D-17, D-19), motor de rutas con `POST /rutas/plan` (D-20) y PWA usable en local (planear, perfil, resultados, detalle, ruta activa sin señal y estaciones).
 - **2026-11-25**: Fase 4 terminada (reportes con foto, validación, estimador bayesiano, corroboración y moderación). El plan de la Fase 5 (voz) está aprobado, pero antes va la **Fase 4B**: red completa (D-25) y otras opciones cuando no hay ruta segura (D-26).
 - **Fase 4B terminada** (salvo F4B-8, Voronoi, opcional). **Fase 5 (voz) terminada** en modo local (D-24).
-- **2026-11-26**: en curso la **Fase 4C** (diseño y páginas del proyecto, D-29); F4C-1 hecha. Orden acordado: F4C-1, 2, 3, 4, 7 y 8 completas, y F4C-5 (IA aplicada) y F4C-6 (Dashboard) como maqueta; luego la Fase 6 (Google Cloud) y al final la 5 y la 6 funcionales.
+- **2026-11-26**: **Fase 4C** (diseño y páginas del proyecto, D-29) terminada salvo F4C-2 (lugares guardados y carrusel), que quedó opcional. F4C-5 (IA aplicada) y F4C-6 (Dashboard) son **maquetas**. Siguiente: **Fase 6 (Google Cloud)**; al final, la 5 y la 6 funcionales.
 - F4B-1 a F4B-3 hechas: inventario DEMO de **toda la red** (Metro, Metrobús, Tren Ligero, Suburbano y El Insurgente; 456 estaciones), ramales del Metrobús y transbordos a pie entre sistemas. Tasqueña → Copilco ya tiene ruta (L2–L12–L3); **Popotla → Zapata** es ahora el caso de "sin ruta segura" (Popotla no tiene elevador según el GTFS). El Insurgente del GTFS 2026-08-28 sólo llega a Santa Fe: no conecta con el resto de la red.
 - Formato del entregable final para el profesor: **pendiente** (se decide al terminar; ver `docs/decisiones.md`, P-01).
 
@@ -133,6 +133,9 @@ mapaUsuarios/
 
 ## PWA: dónde está cada pieza
 
+- Rutas (D-29): `/` es Inicio (presentación del proyecto) y la planeación está en `/planear` (también `start_url` de la PWA). Las páginas del proyecto (`Inicio`, `IaAplicada`, `Dashboard`, `Arquitectura`, `SobreNosotros`) van en el menú "Proyecto" de `Plantilla.tsx` (disclosure, no `role="menu"`) y usan una columna más ancha. `renderizarApp()` abre `/planear` por omisión.
+- Diagramas de `/arquitectura`: SVG en `public/arquitectura/`, exportados de los bloques Mermaid de `docs/arquitectura/` con `npx @mermaid-js/mermaid-cli@11` (usa el Chromium de Playwright vía `-p puppeteer.json` con `executablePath`). Si cambia un diagrama en `docs/`, vuelve a exportarlo y revisa su `alt` en `paginas/Arquitectura.tsx`.
+- `componentes/AvisoActualizacion.tsx`: aviso de versión nueva del service worker (`virtual:pwa-register/react`); en Vitest se sustituye por un doble controlado con `src/pruebas/sw-simulado.ts`.
 - `src/api/cliente.ts`: única puerta a la API (`/api/*`, que el proxy de Vite reenvía a FastAPI). Los tipos vienen de `esquema.d.ts` (generado); no los escribas a mano.
 - `src/estado/almacen.ts`: perfil y ruta activa en `localStorage` (sólo en el dispositivo; el perfil sale únicamente dentro de `POST /rutas/plan`). `estado/plan.ts` + `ProveedorPlan.tsx`: búsqueda en curso en `sessionStorage`.
 - `src/componentes/simbologia.ts`: color + forma + texto de cada estado; la usan listas y mapas para que siempre coincidan. `SIMBOLO_ASISTENCIA` marca en rojo los puntos de la ruta con asistencia.

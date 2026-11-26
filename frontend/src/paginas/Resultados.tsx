@@ -29,7 +29,7 @@ export function Resultados() {
         <h1 className="text-3xl font-bold text-marca-oscuro">Resultados</h1>
         <p className="mt-4">
           Aún no has buscado una ruta.{' '}
-          <Link to="/" className="text-marca underline">
+          <Link to="/planear" className="text-marca underline">
             Planear un viaje
           </Link>
         </p>
@@ -169,7 +169,7 @@ export function Resultados() {
       )}
 
       <p className="mt-6">
-        <Link to="/" className="text-marca underline">
+        <Link to="/planear" className="text-marca underline">
           Hacer otra búsqueda
         </Link>
       </p>

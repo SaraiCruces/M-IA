@@ -4,6 +4,7 @@ import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { datos, peticiones, servidor } from './pruebas/api-simulada'
 import { violacionesGraves } from './pruebas/accesibilidad'
+import { swSimulado } from './pruebas/sw-simulado'
 import { renderizarApp } from './pruebas/renderizar'
 
 const PERFIL_SILLA = JSON.stringify({ tipo_movilidad: 'silla_manual' })
@@ -47,6 +48,86 @@ describe('Plantilla', () => {
     renderizarApp('/no-existe')
     await userEvent.click(screen.getByRole('link', { name: 'Volver al inicio' }))
     expect(screen.getByRole('main')).toHaveFocus()
+  })
+})
+
+describe('Páginas del proyecto y menú (F4C-3 a F4C-8, D-29)', () => {
+  it('la raíz presenta el proyecto con cifras citadas y lleva a Planear', async () => {
+    renderizarApp('/')
+    expect(screen.getByRole('heading', { level: 1, name: /Llegar sin barreras/ })).toBeInTheDocument()
+    expect(screen.getByText('493 589')).toBeInTheDocument()
+    expect(screen.getAllByText(/Fuente: INEGI, Censo 2020/)).toHaveLength(3)
+    await userEvent.click(screen.getAllByRole('link', { name: 'Planear mi viaje' })[0])
+    expect(await screen.findByRole('heading', { level: 1, name: 'Planea un viaje accesible' })).toBeInTheDocument()
+  })
+
+  it('el menú "Proyecto" es un disclosure: abre con el botón, navega y Escape devuelve el foco', async () => {
+    renderizarApp()
+    const boton = screen.getByRole('button', { name: 'Proyecto' })
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('link', { name: 'Dashboard' })).not.toBeInTheDocument()
+    await userEvent.click(boton)
+    expect(boton).toHaveAttribute('aria-expanded', 'true')
+    const menu = within(screen.getByRole('navigation', { name: 'Proyecto' }))
+    expect(menu.getAllByRole('link').map((a) => a.textContent)).toEqual([
+      'Inicio', 'IA aplicada', 'Dashboard', 'Arquitectura', 'Sobre nosotros',
+    ])
+    await userEvent.keyboard('{Escape}')
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+    expect(boton).toHaveFocus()
+
+    await userEvent.click(boton)
+    await userEvent.click(menu.getByRole('link', { name: 'Dashboard' }))
+    expect(await screen.findByRole('heading', { level: 1, name: 'Dashboard de accesibilidad' })).toBeInTheDocument()
+    expect(boton).toHaveAttribute('aria-expanded', 'false') // se cierra al cambiar de página
+  })
+
+  it.each([
+    ['/ia', /Maqueta:/],
+    ['/dashboard', /Maqueta, datos ilustrativos:/],
+    ['/arquitectura', /Arquitectura planeada:/],
+    ['/nosotros', /Datos de relleno:/],
+  ])('%s avisa que no es definitivo', (ruta, aviso) => {
+    renderizarApp(ruta)
+    expect(screen.getByText(aviso)).toBeInTheDocument()
+  })
+
+  it('cada gráfica del dashboard tiene su tabla equivalente', async () => {
+    renderizarApp('/dashboard')
+    const graficas = screen.getAllByRole('region').filter((r) => within(r).queryByText('Ver como tabla'))
+    expect(graficas).toHaveLength(3)
+    await userEvent.click(within(graficas[0]).getByText('Ver como tabla'))
+    expect(within(graficas[0]).getByRole('rowheader', { name: 'Pino Suárez' })).toBeVisible()
+  })
+
+  it('los diagramas de arquitectura tienen texto alternativo que los describe', () => {
+    renderizarApp('/arquitectura')
+    const imagenes = screen.getAllByRole('img').filter((i) => i.getAttribute('src')?.startsWith('/arquitectura/'))
+    expect(imagenes).toHaveLength(4)
+    for (const img of imagenes) expect(img.getAttribute('alt')!.length).toBeGreaterThan(150)
+  })
+})
+
+describe('Aviso de versión nueva (F4C-8)', () => {
+  it('sin versión nueva no aparece', () => {
+    renderizarApp()
+    expect(screen.queryByText(/Hay una versión nueva/)).not.toBeInTheDocument()
+  })
+
+  it('con versión nueva se anuncia sin robar el foco; "Actualizar" activa el service worker y recarga', async () => {
+    swSimulado.hayVersionNueva = true
+    renderizarApp()
+    expect(screen.getByText(/Hay una versión nueva de M-IA/).closest('[aria-live="polite"]')).not.toBeNull()
+    expect(document.body).toHaveFocus()
+    await userEvent.click(screen.getByRole('button', { name: 'Actualizar' }))
+    expect(swSimulado.actualizar).toHaveBeenCalledWith(true)
+  })
+
+  it('"Después" lo oculta', async () => {
+    swSimulado.hayVersionNueva = true
+    renderizarApp()
+    await userEvent.click(screen.getByRole('button', { name: 'Después' }))
+    expect(screen.queryByText(/Hay una versión nueva/)).not.toBeInTheDocument()
   })
 })
 
@@ -299,7 +380,7 @@ describe('Estaciones (F3-3)', () => {
 })
 
 describe('Accesibilidad automática (F3-5, axe-core)', () => {
-  it.each(['/', '/perfil', '/resultados', '/ruta/1', '/ruta-activa', '/estaciones', '/reportar', '/reportes', '/moderacion'])(
+  it.each(['/', '/planear', '/ia', '/dashboard', '/arquitectura', '/nosotros', '/perfil', '/resultados', '/ruta/1', '/ruta-activa', '/estaciones', '/reportar', '/reportes', '/moderacion'])(
     'sin violaciones graves en %s',
     async (ruta) => {
       buscarConFlujo1()

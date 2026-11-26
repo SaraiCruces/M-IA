@@ -37,7 +37,9 @@ export default defineConfig({
           'Rutas accesibles en Metro, Metrobús, Tren Ligero y trenes suburbanos de la Ciudad de México.',
         lang: 'es-MX',
         dir: 'ltr',
-        start_url: '/',
+        // Instalada, la app abre directo en Planear: quien la usa a diario viene a viajar, no a
+        // leer la presentación del proyecto (D-29).
+        start_url: '/planear',
         scope: '/',
         display: 'standalone',
         orientation: 'any', // sin bloquear orientación: algunas personas fijan el teléfono a la silla

@@ -27,7 +27,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('hablar: graba, entiende la frase y muestra las rutas', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/planear')
   const voz = page.getByRole('region', { name: 'Pídela con tu voz' })
   await sinViolacionesGraves(page)
   await voz.getByRole('button', { name: 'Hablar' }).click()
@@ -41,7 +41,7 @@ test('hablar: graba, entiende la frase y muestra las rutas', async ({ page }) =>
 })
 
 test('aclarar por escrito: Viaducto del Metro o del Metrobús, y luego el origen', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/planear')
   const voz = page.getByRole('region', { name: 'Pídela con tu voz' })
   await voz.getByLabel('O escríbelo como lo dirías').fill('quiero ir a Viaducto')
   await voz.getByRole('button', { name: 'Enviar' }).click()

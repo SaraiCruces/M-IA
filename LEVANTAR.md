@@ -154,6 +154,7 @@ cd frontend && npm run build && npx vite preview --host 127.0.0.1 --port 4173
 
 ✔ Comprobaciones:
 - `curl http://127.0.0.1:8000/salud` → `{"estado":"ok","modo":"local",...}`
+- La PWA abre en **Inicio** (`/`, presentación del proyecto); la planeación está en **Planear** (`/planear`) y las páginas del proyecto en el menú **Proyecto**.
 - En la PWA: elegir el perfil "Silla de ruedas manual" en **Mi perfil**, y en **Planear** buscar *Tasqueña → Museo de la Ciudad de México*: deben salir 3 alternativas y una ruta descartada por el elevador de Zócalo.
 
 ### 3.10 Opcionales

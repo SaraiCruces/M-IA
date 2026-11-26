@@ -19,7 +19,7 @@ export function RutaActiva() {
           tenerla disponible sin señal.
         </p>
         <p className="mt-2">
-          <Link to="/" className="text-marca underline">
+          <Link to="/planear" className="text-marca underline">
             Planear un viaje
           </Link>
         </p>

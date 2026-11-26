@@ -4,7 +4,8 @@ import { MemoryRouter } from 'react-router'
 import App from '../App'
 import { Proveedores } from '../Proveedores'
 
-export function renderizarApp(ruta = '/') {
+/** Por omisión abre Planear (`/planear`), que antes de D-29 era la raíz. */
+export function renderizarApp(ruta = '/planear') {
   const cliente = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } })
   return render(
     <Proveedores cliente={cliente}>
