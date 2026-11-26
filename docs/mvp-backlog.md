@@ -148,10 +148,11 @@ Dividida en dos etapas (D-31). **6A** (hecha el 2026-11-26): la app en una liga 
 
 ## Fase 8 — Cierre
 
-- [ ] **F8-1 Guion de demostración** de 5–7 minutos que recorre los cuatro flujos.
+- [x] **F8-1 Guion de demostración** de 5–7 minutos que recorre los cuatro flujos.
+  *Hecho (2026-11-26)*: en las notas del orador de la presentación (19 diapositivas); la última trae el guion de la demo en vivo.
 - [ ] **F8-2 Capturas y video corto** de respaldo por si falla la red.
 - [ ] **F8-3 Actualizar la documentación** con lo que cambió durante la construcción.
-- [ ] **F8-4 Entregable final** para el profesor (formato por decidir: P-01).
+- [~] **F8-4 Entregable final** para el profesor: presentación (Slides, exportable a PowerPoint o PDF) y documentación técnica extendida (exportable a Word o PDF), con detalle de lo implementado y lo planeado en Google Cloud (P-01 resuelta: ambos). Borradores del 2026-11-26; falta la revisión del equipo.
 
 ## Fase 9 — Ampliación a toda la red del Metro (post-MVP, D-17)
 

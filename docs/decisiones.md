@@ -41,7 +41,7 @@ Cada decisión indica el contexto, la elección y la alternativa descartada. Si 
 
 | ID | Pregunta | Cuándo decidir |
 |---|---|---|
-| P-01 | Formato del entregable para el profesor (documento formal, presentación o ambos) | Al terminar la arquitectura y el MVP |
+| ~~P-01~~ | ~~Formato del entregable para el profesor (documento formal, presentación o ambos)~~ | Resuelta el 2026-11-26: ambos, presentación y documentación extendida |
 | ~~P-02~~ | ~~Corredor piloto exacto para el inventario de demostración~~ | Resuelta en D-17 |
 | ~~P-03~~ | ~~Fecha de apertura de la cuenta de prueba de Google Cloud~~ | Resuelta: cuenta abierta el 2026-11-26 |
 | ~~P-04~~ | ~~Hospedaje de la PWA en la nube (Cloud Run o Firebase Hosting)~~ | Resuelta en D-30 |
