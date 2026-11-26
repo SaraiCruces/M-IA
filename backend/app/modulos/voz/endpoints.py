@@ -18,7 +18,7 @@ from app.adaptadores import fabrica
 from app.adaptadores.puertos import Geocodificador, InterpreteLenguaje, TranscriptorVoz
 from app.dominio.estaciones import Lugar
 from app.dominio.voz import Intencion, Parcial, Restricciones, Transcripcion, resolver
-from app.modulos.estaciones.endpoints import LugarSalida, obtener_geocodificador
+from app.modulos.estaciones.endpoints import LugarSalida, obtener_catalogo, obtener_geocodificador
 from app.modulos.voz.esquemas import (
     AUDIO_MAX_BYTES,
     AclaracionSalida,
@@ -32,7 +32,8 @@ router = APIRouter(prefix="/voz", tags=["voz"])
 
 
 def obtener_transcriptor() -> TranscriptorVoz:
-    return fabrica.transcriptor()
+    # Los nombres de las estaciones ayudan a Chirp a reconocerlos (frases de adaptación).
+    return fabrica.transcriptor(tuple(sorted({e.nombre for e in obtener_catalogo()})))
 
 
 def obtener_interprete() -> InterpreteLenguaje:
@@ -102,9 +103,14 @@ def consulta(
     else:
         transcripcion = None  # sólo contexto: una opción elegida en pantalla
 
-    intencion = (
-        Intencion() if transcripcion is None else interprete.interpretar(transcripcion.texto)
-    )
+    if transcripcion is not None:
+        intencion = interprete.interpretar(transcripcion.texto)
+    elif entrada.audio_b64 is not None:
+        # Había audio pero no se oyó nada (silencio, ruido) o Speech-to-Text falló: se dice
+        # "no te entendí" para que repita o lo escriba, en vez de un error.
+        intencion = Intencion(entendida=False)
+    else:
+        intencion = Intencion()
     r = resolver(
         intencion,
         geocodificador.buscar,

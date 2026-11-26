@@ -54,8 +54,9 @@ export function Arquitectura() {
         analítica en BigQuery. El aprendizaje automático corre por lotes, fuera del camino de cada consulta.
       </p>
       <p className="mt-6 rounded-lg border border-amber-300 bg-amber-50 p-3">
-        <strong>Arquitectura planeada:</strong> hoy M-IA corre en modo local, con adaptadores simulados en lugar de los
-        servicios de Google Cloud. El despliegue es la siguiente fase.
+        <strong>Arquitectura planeada:</strong> M-IA ya corre en Cloud Run y Cloud SQL (Querétaro) y transcribe la
+        voz con Speech-to-Text (Chirp 3). Fotos, eventos y validación con IA siguen simulados dentro del servicio; se
+        conectan en las siguientes etapas.
       </p>
 
       <section aria-labelledby="titulo-servicios" className="mt-8">

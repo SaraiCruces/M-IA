@@ -3,7 +3,6 @@ name = "m-ia-backend"
 version = "0.1.0"
 description = "api-core de M-IA: planificación de rutas accesibles en el transporte público de la CDMX"
 requires-python = ">=3.12,<3.13"
-# Sólo lo que ya se usa; las bibliotecas de Google Cloud se agregan en la Fase 6.
 dependencies = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.32",
@@ -23,6 +22,9 @@ dependencies = [
     "pillow>=11.0",
     "imagehash>=4.3",
     "pyjwt>=2.9",
+    # F6B — adaptadores reales (sólo se importan dentro de app/adaptadores/gcp/)
+    "google-cloud-speech>=2.41",
+    "google-genai>=3.6",
 ]
 
 [project.optional-dependencies]

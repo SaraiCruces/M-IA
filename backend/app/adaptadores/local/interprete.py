@@ -4,9 +4,9 @@ Determinista y sin red. En la nube lo sustituye Gemini con salida estructurada (
 ambos producen la misma ``Intencion``. Cubre las formas más comunes de pedir una ruta:
 
 - "de X a Y", "desde X hasta Y", "del X al Y"
-- "a Y desde X", "quiero ir a Y", "llévame al Y" (sin origen: se preguntará)
+- "a Y desde X", "a Y, salgo de X", "quiero ir a Y", "llévame al Y" (sin origen: se preguntará)
 - "desde aquí / desde mi ubicación"
-- "sin transbordos", "con un transbordo", "caminar poco"
+- "sin transbordos", "nada de cambiar de línea", "con un transbordo", "caminar poco"
 - un lugar suelto ("Buenavista", "la del Metrobús"): responde a una aclaración
 """
 
@@ -19,18 +19,22 @@ _DE = r"(?:de|del|desde)"
 # Orden: primero la forma completa con origen y destino.
 _DE_A = re.compile(rf"\b{_DE} (?P<o>.+?) {_A} (?P<d>.+)$")
 _A_DESDE = re.compile(rf"\b{_A} (?P<d>.+?) desde (?P<o>.+)$")
+# "me urge llegar a CU, salgo de Taxqueña" (6B-1: forma común al hablar, medida con Chirp 3).
+_A_SALGO = re.compile(
+    rf"\b{_A} (?P<d>.+?) (?:salgo|saldre|saliendo|parto|voy) (?:de|desde) (?P<o>.+)$"
+)
 _SOLO_A = re.compile(rf"\b{_A} (?P<d>.+)$")
 
 _UBICACION = re.compile(r"\bdesde (?:aqui|aca|donde estoy|mi ubicacion|mi posicion)\b")
 _SIN_TRANSBORDOS = re.compile(
-    r"\bsin (?:hacer )?(?:transbordos?|cambiar de linea|cambios? de linea)\b"
+    r"\b(?:sin|nada de|ningun) (?:hacer )?(?:transbordos?|cambiar de linea|cambios? de linea)\b"
 )
 _N_TRANSBORDOS = re.compile(
     r"\b(?:con )?(?:maximo |maximo de |a lo mas |solo )?(un|1|dos|2|tres|3) transbordos?\b"
 )
 _CAMINAR_POCO = re.compile(
     r"\b(?:caminar poco|caminando poco|poca caminata|sin caminar mucho|"
-    r"no (?:quiero |puedo )?caminar mucho|caminar lo menos(?: posible)?)\b"
+    r"no (?:quiero |puedo )?caminar mucho|camin(?:ar|ando) lo menos(?: posible)?)\b"
 )
 _NUMEROS = {"un": 1, "1": 1, "dos": 2, "2": 2, "tres": 3, "3": 3}
 
@@ -81,7 +85,7 @@ class InterpreteReglas:
         t = re.sub(r"\s+(?:pero|y|con|sin)$", "", t).strip()
         restricciones = Restricciones(max_transbordos, caminar_poco)
 
-        for patron in (_DE_A, _A_DESDE):
+        for patron in (_A_SALGO, _DE_A, _A_DESDE):
             if m := patron.search(t):
                 return Intencion(
                     origen_texto=_limpiar_lugar(m.group("o")),

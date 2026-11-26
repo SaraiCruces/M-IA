@@ -16,7 +16,7 @@ Es el proyecto de un **curso de cómputo en la nube** (especialización Data, ML
 - **2026-11-25**: Fase 4 terminada (reportes con foto, validación, estimador bayesiano, corroboración y moderación). El plan de la Fase 5 (voz) está aprobado, pero antes va la **Fase 4B**: red completa (D-25) y otras opciones cuando no hay ruta segura (D-26).
 - **Fase 4B terminada** (salvo F4B-8, Voronoi, opcional). **Fase 5 (voz) terminada** en modo local (D-24).
 - **2026-11-26**: **Fase 4C** (diseño y páginas del proyecto, D-29) terminada salvo F4C-2 (lugares guardados y carrusel), que quedó opcional. F4C-5 (IA aplicada) y F4C-6 (Dashboard) son **maquetas**. Siguiente: **Fase 6 (Google Cloud)**; al final, la 5 y la 6 funcionales.
-- **2026-11-26**: **Fase 6A terminada**: M-IA en https://m-ia-667844085376.northamerica-south1.run.app (Cloud Run + Cloud SQL en Querétaro, D-30 y D-31), con adaptadores simulados y una sola instancia. Ya no hace falta ngrok. Siguiente: 6B (adaptadores reales).
+- **2026-11-26**: **Fase 6A terminada**: M-IA en https://m-ia-667844085376.northamerica-south1.run.app (Cloud Run + Cloud SQL en Querétaro, D-30 y D-31), con adaptadores simulados y una sola instancia. Ya no hace falta ngrok. **6B-1 (voz real) hecha**: Chirp 3 + reglas (D-32); Gemini listo pero apagado (exige cuenta de pago). Siguiente: 6B-2 (fotos en Cloud Storage).
 - F4B-1 a F4B-3 hechas: inventario DEMO de **toda la red** (Metro, Metrobús, Tren Ligero, Suburbano y El Insurgente; 456 estaciones), ramales del Metrobús y transbordos a pie entre sistemas. Tasqueña → Copilco ya tiene ruta (L2–L12–L3); **Popotla → Zapata** es ahora el caso de "sin ruta segura" (Popotla no tiene elevador según el GTFS). El Insurgente del GTFS 2026-08-28 sólo llega a Santa Fe: no conecta con el resto de la red.
 - Formato del entregable final para el profesor: **pendiente** (se decide al terminar; ver `docs/decisiones.md`, P-01).
 
@@ -125,7 +125,9 @@ mapaUsuarios/
 - `POST /operacion/recalcular-estados` (rol moderador) recalcula todo con el estimador **a través del bus**, así invalida la caché de rutas; úsalo tras escribir en la base desde un script (las pruebas e2e lo hacen al reiniciar la demo). En la nube lo llamará Cloud Scheduler.
 - Requiere `RA_JWT_SECRETO` (≥ 32 caracteres) en `.env`. Las fotos subidas en local quedan en `backend/almacen_local/` (ignorado por git).
 
-## Voz: dónde está cada pieza (Fase 5, D-24)
+## Voz: dónde está cada pieza (Fase 5, D-24; nube en 6B-1, D-32)
+
+- **Nube (D-32)**: `adaptadores/gcp/transcriptor.py` (Chirp 3, es-MX, `us`, nombres de estación como frases de adaptación; devuelve `None` si no oyó nada o falló) y `adaptadores/gcp/interprete.py` (Gemini con esquema JSON, anclaje de lugares al texto y respaldo con reglas). Se eligen con `RA_MODO_VOZ` y `RA_INTERPRETE_VOZ` (ver `app/config.py`); en la nube corre `gcp` + `reglas` porque Gemini exige cuenta de pago. Pruebas sin red en `tests/test_voz_gcp.py`; medición real con `data/scripts/probar_voz_gcp.py [--sin-gemini]` → `data/reportes/voz-gcp.md`.
 
 - `app/dominio/voz.py` (puro): `Intencion`, `Parcial` (lo resuelto en la conversación), `resolver()` y las reglas de aclaración (homónimos a > 600 m, lugar no encontrado, falta origen o destino; "la del Metrobús" responde con la pista de sistema y `pendiente`).
 - `adaptadores/local/interprete.py` (reglas) y `adaptadores/local/transcriptor.py` (audios sintéticos por sha256 en `data/demo/audios/transcripciones.json`; si no, `RA_VOZ_FRASE_DEMO`, marcada como simulada). En la nube: Gemini y Speech-to-Text v2.

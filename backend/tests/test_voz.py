@@ -59,6 +59,12 @@ def entender(texto, previo=None):
         ("de la estación Zapata a Buenavista con un transbordo y caminando poco",
          "zapata", "buenavista", 1, True, False),
         ("quiero llegar a Buenavista", None, "buenavista", None, False, False),
+        # 6B-1: formas que fallaban con frases dichas (data/reportes/voz-gcp.md).
+        ("Me urge llegar a CU, salgo de Taxqueña", "tasquena", "cu", None, False, False),
+        ("Llévame de Buenavista a Insurgentes caminando lo menos posible",
+         "buenavista", "insurgentes", None, True, False),
+        ("Necesito ir de Pantitlán a Observatorio, nada de cambiar de línea",
+         "pantitlan", "observatorio", 0, False, False),
     ],
 )  # fmt: skip
 def test_interprete_reglas(frase, origen, destino, transbordos, poco, ubicacion):

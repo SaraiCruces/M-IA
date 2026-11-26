@@ -15,7 +15,8 @@ def test_caminata_local_aplica_factor_de_rodeo():
 
 def test_modo_gcp_sin_adaptador_falla_explicitamente(monkeypatch):
     fabrica.caminata.cache_clear()
-    monkeypatch.setattr(fabrica, "obtener_configuracion", lambda: Configuracion(modo="gcp"))
+    config = Configuracion(modo="gcp", gcp_proyecto="p")
+    monkeypatch.setattr(fabrica, "obtener_configuracion", lambda: config)
     with pytest.raises(fabrica.AdaptadorNoDisponibleError):
         fabrica.caminata()
     fabrica.caminata.cache_clear()

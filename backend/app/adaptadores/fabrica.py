@@ -79,20 +79,42 @@ RUTA_AUDIOS_DEMO = (
 )
 
 
+def transcriptor(nombres_estaciones: tuple[str, ...] = ()):
+    """Simulado (local) o Chirp 3 (gcp) según RA_MODO_VOZ (D-32). Los nombres de las
+    estaciones son las frases de adaptación de Chirp; el simulado no los usa."""
+    return _transcriptor(obtener_configuracion().voz, nombres_estaciones)
+
+
 @lru_cache
-def transcriptor():
+def _transcriptor(modo: str, nombres_estaciones: tuple[str, ...]):
     config = obtener_configuracion()
-    if config.modo == "local":
+    if modo == "local":
         from app.adaptadores.local.transcriptor import TranscriptorSimulado
 
         return TranscriptorSimulado(RUTA_AUDIOS_DEMO, config.voz_frase_demo)
-    raise AdaptadorNoDisponibleError("TranscriptorVoz (Speech-to-Text v2) llega en la Fase 6.")
+    from google.cloud import speech_v2
+
+    from app.adaptadores.gcp.transcriptor import TranscriptorChirp
+
+    cliente = speech_v2.SpeechClient(
+        client_options={"api_endpoint": f"{config.voz_ubicacion}-speech.googleapis.com"}
+    )
+    return TranscriptorChirp(cliente, config.gcp_proyecto, config.voz_ubicacion, nombres_estaciones)
 
 
 @lru_cache
 def interprete():
-    if obtener_configuracion().modo == "local":
+    """Reglas, o Gemini con respaldo de reglas, según RA_MODO_VOZ y RA_INTERPRETE_VOZ (D-32)."""
+    config = obtener_configuracion()
+    if config.interprete == "reglas":
         from app.adaptadores.local.interprete import InterpreteReglas
 
         return InterpreteReglas()
-    raise AdaptadorNoDisponibleError("InterpreteLenguaje (Gemini) llega en la Fase 6.")
+    from google import genai
+
+    from app.adaptadores.gcp.interprete import InterpreteGemini
+
+    cliente = genai.Client(
+        vertexai=True, project=config.gcp_proyecto, location=config.gemini_ubicacion
+    )
+    return InterpreteGemini(cliente, config.gemini_modelo)

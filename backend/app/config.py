@@ -14,7 +14,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # .env vive en la raíz del repositorio (lo comparte docker compose).
@@ -30,6 +30,25 @@ class Configuracion(BaseSettings):
     )
 
     modo: Literal["local", "gcp"] = "local"
+    # D-32: la Fase 6B enciende los servicios reales por puerto, no todos a la vez. Sin
+    # valor, la voz sigue a `modo`; con RA_MODO_VOZ=gcp usa Speech-to-Text y Gemini aunque el
+    # resto (fotos, eventos) siga simulado.
+    modo_voz: Literal["local", "gcp"] | None = None
+    # Proyecto de Google Cloud para las APIs reales. Cloud Run no lo expone como variable,
+    # así que se pasa explícito (lo pone infra/desplegar.ps1).
+    gcp_proyecto: str | None = None
+    # Chirp 3 con es-MX está en la multirregión `us`, no en Querétaro (verificado el
+    # 2026-11-26 con la locations API). Sólo viaja el audio, nunca el perfil.
+    voz_ubicacion: str = "us"
+    # Modelo de Gemini del intérprete. Flash-Lite responde en ~0.8 s; Flash tardó ~12 s en la
+    # misma prueba. Es variable porque Google retira modelos (2.5 Flash ya no existe).
+    gemini_modelo: str = "gemini-3.5-flash-lite"
+    # Intérprete con la voz real. Gemini en Vertex AI exige una cuenta de facturación de pago
+    # (con la prueba gratuita responde 403 "Access requires an eligible paid billing account",
+    # verificado el 2026-11-26); mientras tanto la voz real usa Chirp 3 + reglas. Sin valor:
+    # reglas en local y Gemini con la voz real.
+    interprete_voz: Literal["reglas", "gemini"] | None = None
+    gemini_ubicacion: str = "global"
     bd_url: str | None = None
     # Firma de los tokens de identidad local (D-23) y de las URL de subida locales.
     # En la nube vive en Secret Manager. Sin él, los endpoints con identidad fallan (no se
@@ -43,6 +62,25 @@ class Configuracion(BaseSettings):
         if v is not None and len(v) < 32:
             raise ValueError("RA_JWT_SECRETO debe tener al menos 32 caracteres.")
         return v
+
+    @property
+    def voz(self) -> Literal["local", "gcp"]:
+        """Familia de adaptadores de voz efectiva (D-32)."""
+        return self.modo_voz or self.modo
+
+    @property
+    def interprete(self) -> Literal["reglas", "gemini"]:
+        """Intérprete efectivo: las reglas en local; con la voz real, Gemini salvo que se pida."""
+        if self.voz == "local":
+            return "reglas"
+        return self.interprete_voz or "gemini"
+
+    @model_validator(mode="after")
+    def _proyecto_para_gcp(self):
+        # Mejor detener el arranque que descubrir en la primera consulta que falta el proyecto.
+        if "gcp" in (self.modo, self.voz) and not self.gcp_proyecto:
+            raise ValueError("Con adaptadores gcp hace falta RA_GCP_PROYECTO.")
+        return self
 
     # Frase que "oye" el transcriptor simulado cuando el audio no es uno de demostración
     # (RA_MODO=local, F5-2): permite probar la voz con el micrófono sin Speech-to-Text.

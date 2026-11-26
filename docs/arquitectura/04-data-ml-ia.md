@@ -248,6 +248,8 @@ La razón: declarar "funciona" un elevador que no funciona puede dejar a alguien
 
 **Decisión de diseño.** El NLP se implementa con **Gemini en Vertex AI** usando salidas estructuradas (esquema JSON). Se evaluó la Cloud Natural Language API y se decidió **no incluirla en el MVP**: Gemini resuelve en una sola integración la extracción de intención, la clasificación de reportes y la extracción de entidades en español coloquial mexicano, mientras que Natural Language API requeriría reglas adicionales para el dominio. Natural Language API queda como opción para análisis masivo y barato de sentimiento en el dashboard.
 
+> **Estado (2026-11-26, D-32).** En la nube la voz ya se transcribe con Speech-to-Text v2 (Chirp 3, es-MX, multirregión `us`). Gemini está implementado (`adaptadores/gcp/interprete.py`, modelo `gemini-3.5-flash-lite`, salida estructurada, temperatura 0) pero **apagado**: Vertex AI exige una cuenta de facturación de pago y responde 403 con la prueba gratuita. Mientras tanto interpreta el adaptador por reglas. Al encenderlo, Gemini sólo puede devolver lugares que aparecen en lo dicho y, si falla, responden las reglas.
+
 **Tres usos concretos**
 
 1. **Interpretar solicitudes de ruta** (texto o voz transcrita):

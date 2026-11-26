@@ -60,7 +60,7 @@ const TECNICAS: Tecnica[] = [
         si la foto ya se había usado (huella perceptual). Los reportes en zona gris van a moderación humana.
       </p>
     ),
-    hoy: 'Analizador de imágenes simulado y determinista, con fotos sintéticas.',
+    hoy: 'Analizador de imágenes simulado y determinista, con fotos sintéticas (modo local).',
     nube: 'Cloud Vision API y Gemini en Vertex AI como segunda opinión; fotos en Cloud Storage.',
   },
   {
@@ -74,8 +74,8 @@ const TECNICAS: Tecnica[] = [
         movilidad nunca se envía a los servicios de IA y el audio no se guarda.
       </p>
     ),
-    hoy: 'Intérprete por reglas y transcriptor simulado con audios sintéticos.',
-    nube: 'Speech-to-Text v2 (Chirp 3) y Gemini con salida estructurada.',
+    hoy: 'Ya en la nube: Speech-to-Text v2 (Chirp 3, es-MX) real, con los nombres de las 456 estaciones como frases de adaptación; intérprete por reglas.',
+    nube: 'Gemini con salida estructurada: listo y probado, se enciende al pasar a una cuenta de facturación de pago (la prueba gratuita no lo permite).',
   },
   {
     id: 'prediccion',
@@ -128,11 +128,11 @@ export function IaAplicada() {
             <div className="mt-3">{t.como}</div>
             <dl className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="rounded-lg bg-gray-50 p-3">
-                <dt className="text-sm font-semibold">Hoy (modo local)</dt>
+                <dt className="text-sm font-semibold">Hoy</dt>
                 <dd>{t.hoy}</dd>
               </div>
               <div className="rounded-lg bg-blue-50 p-3">
-                <dt className="text-sm font-semibold">En Google Cloud</dt>
+                <dt className="text-sm font-semibold">Siguiente paso en Google Cloud</dt>
                 <dd>{t.nube}</dd>
               </div>
             </dl>

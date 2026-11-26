@@ -75,7 +75,7 @@ export function SobreNosotros() {
           <li>Backend en Python (FastAPI, PostGIS, NetworkX); PWA en React y TypeScript.</li>
           <li>
             Publicado en Google Cloud (Cloud Run y Cloud SQL en Querétaro). Diseñado para sumar Pub/Sub, BigQuery ML,
-            Vertex AI, Vision y Speech-to-Text; por ahora la voz y el análisis de fotos son simulados.
+            Vertex AI y Vision. La voz ya se transcribe con Speech-to-Text (Chirp 3); el análisis de fotos sigue simulado.
           </li>
         </ul>
       </section>

@@ -32,7 +32,7 @@ gcloud run deploy $RA_SERVICIO `
   --build-service-account "projects/$RA_PROYECTO/serviceAccounts/$RA_CUENTA_CONSTRUCCION" `
   --add-cloudsql-instances $RA_CONEXION_SQL `
   --set-secrets "RA_BD_URL=ra-bd-url:latest,RA_JWT_SECRETO=ra-jwt-secreto:latest" `
-  --set-env-vars "RA_MODO=local" `
+  --set-env-vars "RA_MODO=local,RA_MODO_VOZ=$RA_MODO_VOZ,RA_INTERPRETE_VOZ=$RA_INTERPRETE_VOZ,RA_GCP_PROYECTO=$RA_PROYECTO" `
   --update-labels "commit=$revision" `
   --cpu 1 --memory 1Gi `
   --min-instances 1 --max-instances 1 `

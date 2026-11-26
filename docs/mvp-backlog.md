@@ -128,7 +128,8 @@ Dividida en dos etapas (D-31). **6A** (hecha el 2026-11-26): la app en una liga 
   *Hecho (6A)*: presupuesto de 5,000 MXN (la cuenta factura en pesos) con alertas al 50, 80 y 100 %.
 - [x] **F6-2 Secretos** en Secret Manager; cuentas de servicio por componente.
   *Hecho (6A)*: `ra-jwt-secreto`, `ra-bd-contrasena`, `ra-bd-url`; cuentas `m-ia-api` (Cloud SQL Client + sus secretos) y `m-ia-build` (`roles/run.builder`).
-- [ ] **F6-3 Adaptadores reales**: Cloud Storage, Vision API, Gemini, Speech-to-Text v2, Places/Routes, Pub/Sub.
+- [~] **F6-3 Adaptadores reales**: Cloud Storage, Vision API, Gemini, Speech-to-Text v2, Places/Routes, Pub/Sub.
+  *6B-1 voz hecha (D-32)*: Speech-to-Text v2 (Chirp 3, es-MX, `us`) con frases de adaptación de las estaciones; intérprete por reglas (ampliadas con "salgo de", "caminando lo menos posible", "nada de cambiar de línea"). Adaptador de Gemini con salida estructurada, anclaje al texto y respaldo con reglas: probado con clientes falsos, apagado porque Vertex AI exige cuenta de pago. Medición real en `data/reportes/voz-gcp.md` (`data/scripts/probar_voz_gcp.py`). Faltan Cloud Storage, Vision, Pub/Sub y Places/Routes.
 - [x] **F6-4 Cloud SQL** con PostGIS y migraciones aplicadas.
   *Hecho (6A)*: `m-ia-db`, PostgreSQL 16, `db-f1-micro`, Querétaro; datos cargados por el Cloud SQL Auth Proxy con los scripts de siempre.
 - [~] **F6-5 Despliegue** de `api-core` y `worker-validacion` en Cloud Run; PWA publicada.

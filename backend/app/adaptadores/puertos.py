@@ -84,7 +84,9 @@ class TranscriptorVoz(Protocol):
     """Speech-to-Text v2 (Chirp 3, es-MX, con las estaciones como frases de adaptación) en la
     nube; simulado en local (F5-2). Sólo recibe el audio: el audio no se guarda."""
 
-    def transcribir(self, audio: bytes, formato: str) -> Transcripcion: ...
+    def transcribir(self, audio: bytes, formato: str) -> Transcripcion | None:
+        """``None`` si no se reconoció habla o el servicio falló (no se lanza excepción)."""
+        ...
 
 
 class InterpreteLenguaje(Protocol):
