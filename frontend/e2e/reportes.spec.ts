@@ -20,7 +20,7 @@ test.afterEach(async () => reiniciarDemo())
 
 async function personaEn(browser: Browser, geolocation = EN_PINO_SUAREZ) {
   const contexto = await browser.newContext({
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: process.env.RA_E2E_URL ?? 'http://127.0.0.1:4173',
     geolocation,
     permissions: ['geolocation'],
     locale: 'es-MX',
@@ -54,7 +54,9 @@ test('flujo 2: Luis reporta con foto y otra persona lo corrobora', async ({ brow
   const luis = await personaEn(browser, EN_COPILCO)
   await reportar(luis, 'Copilco', /^elevador salida A/i, 'elevador-fuera-de-servicio.jpg')
   await expect(luis.getByText('Esperando confirmación')).toBeVisible({ timeout: 10_000 })
-  await expect(luis.getByText('Posible falla', { exact: true })).toBeVisible()
+  // El estado lo decide el trabajador de estado después de validar: con la latencia de la nube
+  // los 5 s por omisión a veces no alcanzan.
+  await expect(luis.getByText('Posible falla', { exact: true })).toBeVisible({ timeout: 15_000 })
   await expect(luis.getByRole('img', { name: /rostros difuminados/ })).toBeVisible()
   await sinViolacionesGraves(luis)
 

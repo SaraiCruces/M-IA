@@ -24,7 +24,9 @@ function script(nombre: string, ...args: string[]): string {
  *  prueba vería los estados de la anterior). */
 export async function reiniciarDemo() {
   script('aplicar_escenario_demo.py', 'flujo1', '--reiniciar')
-  const r = await fetch('http://127.0.0.1:8000/operacion/recalcular-estados', {
+  // Contra un servidor externo (RA_E2E_URL) la API vive bajo /api, como en la nube (D-30).
+  const api = process.env.RA_E2E_URL ? `${process.env.RA_E2E_URL}/api` : 'http://127.0.0.1:8000'
+  const r = await fetch(`${api}/operacion/recalcular-estados`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RA_TOKEN_MODERADOR}` },
   })

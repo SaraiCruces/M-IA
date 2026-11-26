@@ -1,0 +1,31 @@
+# Lo que `gcloud run deploy --source .` NO sube a Cloud Build (mismo criterio que .dockerignore).
+.git
+.env
+.env.*
+!.env.example
+*-credenciales*.json
+*service-account*.json
+application_default_credentials.json
+
+data/raw/
+data/synthetic/
+data/reportes/
+backend/almacen_local/
+backend/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+
+**/node_modules/
+frontend/dist/
+frontend/dev-dist/
+frontend/playwright-report/
+frontend/test-results/
+frontend/coverage/
+
+docs/
+ml/
+infra/
+
+# Sin este archivo, gcloud generaría uno a partir de .gitignore.
+.gcloudignore

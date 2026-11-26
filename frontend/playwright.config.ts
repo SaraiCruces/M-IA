@@ -7,6 +7,10 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const windows = process.platform === 'win32'
+// Con RA_E2E_URL las pruebas corren contra un servidor que ya existe (la aplicación pública
+// local de la Fase 6 o la liga de Cloud Run) y no levantan los suyos. La base que reinician
+// es la de RA_BD_URL (para la nube, por el Cloud SQL Auth Proxy).
+const URL_E2E = process.env.RA_E2E_URL ?? 'http://127.0.0.1:4173'
 const uvicorn = windows ? '.venv\\Scripts\\uvicorn' : '.venv/bin/uvicorn'
 
 export default defineConfig({
@@ -17,7 +21,7 @@ export default defineConfig({
   workers: 1,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: URL_E2E,
     locale: 'es-MX',
     timezoneId: 'America/Mexico_City',
     trace: 'retain-on-failure',
@@ -27,7 +31,7 @@ export default defineConfig({
     // Las pruebas de reportes modifican la base: corren una sola vez (en escritorio).
     { name: 'celular', use: { ...devices['Pixel 7'] }, testIgnore: /reportes\.spec/ },
   ],
-  webServer: [
+  webServer: process.env.RA_E2E_URL ? undefined : [
     {
       command: `${uvicorn} app.main:app --host 127.0.0.1 --port 8000`,
       cwd: '../backend',

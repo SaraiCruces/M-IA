@@ -51,6 +51,10 @@ class Configuracion(BaseSettings):
     # Carpeta del AlmacenEvidencias local (ignorada por git: puede contener fotos con rostros).
     almacen_local: Path = _RAIZ_REPO / "backend" / "almacen_local"
 
+    # PWA compilada (`npm run build`) que sirve app/servidor.py junto con la API (D-30). En el
+    # contenedor la copia el Dockerfile; en local basta con compilar el frontend.
+    pwa_dist: Path = _RAIZ_REPO / "frontend" / "dist"
+
 
 @lru_cache
 def obtener_configuracion() -> Configuracion:
