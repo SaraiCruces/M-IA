@@ -122,11 +122,17 @@ Mejora estética de la PWA y páginas para presentar el proyecto. Las páginas d
 
 ## Fase 6 — Google Cloud
 
-- [ ] **F6-1 Abrir la prueba gratuita**, crear proyecto, presupuesto y alertas; habilitar APIs.
-- [ ] **F6-2 Secretos** en Secret Manager; cuentas de servicio por componente.
+Dividida en dos etapas (D-31). **6A** (hecha el 2026-11-26): la app en una liga pública con adaptadores simulados. **6B**: adaptadores reales y monitoreo. Guía de operación: `infra/README.md`.
+
+- [x] **F6-1 Abrir la prueba gratuita**, crear proyecto, presupuesto y alertas; habilitar APIs.
+  *Hecho (6A)*: presupuesto de 5,000 MXN (la cuenta factura en pesos) con alertas al 50, 80 y 100 %.
+- [x] **F6-2 Secretos** en Secret Manager; cuentas de servicio por componente.
+  *Hecho (6A)*: `ra-jwt-secreto`, `ra-bd-contrasena`, `ra-bd-url`; cuentas `m-ia-api` (Cloud SQL Client + sus secretos) y `m-ia-build` (`roles/run.builder`).
 - [ ] **F6-3 Adaptadores reales**: Cloud Storage, Vision API, Gemini, Speech-to-Text v2, Places/Routes, Pub/Sub.
-- [ ] **F6-4 Cloud SQL** con PostGIS y migraciones aplicadas.
-- [ ] **F6-5 Despliegue** de `api-core` y `worker-validacion` en Cloud Run; PWA publicada.
+- [x] **F6-4 Cloud SQL** con PostGIS y migraciones aplicadas.
+  *Hecho (6A)*: `m-ia-db`, PostgreSQL 16, `db-f1-micro`, Querétaro; datos cargados por el Cloud SQL Auth Proxy con los scripts de siempre.
+- [~] **F6-5 Despliegue** de `api-core` y `worker-validacion` en Cloud Run; PWA publicada.
+  *6A hecha*: un solo servicio `m-ia` en Cloud Run con la PWA y la API (D-30), una instancia; liga https://m-ia-667844085376.northamerica-south1.run.app. Las 48 pruebas e2e pasan contra la liga. Falta en 6B: workers como servicios aparte.
   *Aceptación*: los cuatro flujos funcionan en la URL pública.
 - [ ] **F6-6 Logging y Monitoring**: logs estructurados, panel básico y una alerta de latencia.
 

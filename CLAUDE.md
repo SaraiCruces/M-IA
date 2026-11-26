@@ -16,6 +16,7 @@ Es el proyecto de un **curso de cómputo en la nube** (especialización Data, ML
 - **2026-11-25**: Fase 4 terminada (reportes con foto, validación, estimador bayesiano, corroboración y moderación). El plan de la Fase 5 (voz) está aprobado, pero antes va la **Fase 4B**: red completa (D-25) y otras opciones cuando no hay ruta segura (D-26).
 - **Fase 4B terminada** (salvo F4B-8, Voronoi, opcional). **Fase 5 (voz) terminada** en modo local (D-24).
 - **2026-11-26**: **Fase 4C** (diseño y páginas del proyecto, D-29) terminada salvo F4C-2 (lugares guardados y carrusel), que quedó opcional. F4C-5 (IA aplicada) y F4C-6 (Dashboard) son **maquetas**. Siguiente: **Fase 6 (Google Cloud)**; al final, la 5 y la 6 funcionales.
+- **2026-11-26**: **Fase 6A terminada**: M-IA en https://m-ia-667844085376.northamerica-south1.run.app (Cloud Run + Cloud SQL en Querétaro, D-30 y D-31), con adaptadores simulados y una sola instancia. Ya no hace falta ngrok. Siguiente: 6B (adaptadores reales).
 - F4B-1 a F4B-3 hechas: inventario DEMO de **toda la red** (Metro, Metrobús, Tren Ligero, Suburbano y El Insurgente; 456 estaciones), ramales del Metrobús y transbordos a pie entre sistemas. Tasqueña → Copilco ya tiene ruta (L2–L12–L3); **Popotla → Zapata** es ahora el caso de "sin ruta segura" (Popotla no tiene elevador según el GTFS). El Insurgente del GTFS 2026-08-28 sólo llega a Santa Fe: no conecta con el resto de la red.
 - Formato del entregable final para el profesor: **pendiente** (se decide al terminar; ver `docs/decisiones.md`, P-01).
 
@@ -149,6 +150,13 @@ mapaUsuarios/
 - Las pruebas e2e de reportes modifican la base: corren sólo en el proyecto "escritorio" y reinician la demo antes y después (`e2e/preparacion.ts`).
 - Pruebas: `src/pruebas/api-simulada.ts` (MSW) responde con salidas reales del backend guardadas en `src/pruebas/datos/`; si cambia el contrato, vuelve a capturarlas (tras `aplicar_escenario_demo.py flujo1 --reiniciar` y 60 s, que es la caché de estados). `plan-sin-ruta.json` es Terminal Aérea → Lechería (trae los tres tipos de otra opción); `estaciones.json` es una muestra de los cinco sistemas.
 
+**Nube** (PowerShell, desde la raíz; detalle en `infra/README.md`):
+```powershell
+.\infra\desplegar.ps1                    # publica en Cloud Run (Cloud Build + Dockerfile); la liga no cambia
+backend\.venv\Scripts\uvicorn app.servidor:publica --port 8090   # la app pública (PWA + /api) en local, como en Cloud Run
+```
+`gcloud` se usa desde PowerShell (en Git Bash falla). `infra/entorno.ps1` (fuera de git) tiene el proyecto y la región.
+
 ## Convenciones
 
 - **Idioma**: nombres del dominio en español sin acentos (`estacion`, `reporte`, `estado_equipo`, `prob_operativo`), igual que en `docs/arquitectura/03-datos.md`. Comentarios y mensajes de UI en español de México.
@@ -222,6 +230,7 @@ npm run api:tipos            # regenera src/api/esquema.d.ts desde el OpenAPI de
 npm run build && npx vite preview --host 127.0.0.1 --port 4173   # versión de producción (con /api hacia FastAPI)
 ngrok http 127.0.0.1:4173 --url=https://<dominio-fijo>.ngrok-free.dev   # túnel público con el dominio fijo de la cuenta; con sólo "4173" ngrok usa ::1 y da 502 (requiere backend y preview arriba)
 npm run e2e                  # Playwright: levanta backend + `vite preview`; requiere PostGIS con datos (reaplica el escenario flujo1)
+$env:RA_E2E_URL='<liga>'; npx playwright test   # e2e contra un servidor existente (para la nube, ver infra/README.md)
 npx playwright test e2e/teclado.spec.ts --project=escritorio   # una sola prueba en navegador
 ```
 
