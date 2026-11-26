@@ -31,7 +31,7 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'M-IA: rutas accesibles en la CDMX',
+        name: 'M-IA: Movilidad Integrada Accesible',
         short_name: 'M-IA',
         description:
           'Rutas accesibles en Metro, Metrobús, Tren Ligero y trenes suburbanos de la Ciudad de México.',

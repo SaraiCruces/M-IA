@@ -11,7 +11,12 @@ export function SobreNosotros() {
     <>
       <h1 className="text-3xl font-bold">Sobre nosotros</h1>
       <p className="mt-2 max-w-3xl">
-        M-IA es el proyecto final de un curso de cómputo en la nube, en la especialización de Data, Machine Learning e
+        <strong>M-IA</strong> significa <strong>Movilidad Integrada Accesible</strong>. El nombre es también un juego de
+        palabras: la «IA» alude a la inteligencia artificial que usa para estimar el estado de los equipos, validar
+        reportes y entender la voz.
+      </p>
+      <p className="mt-2 max-w-3xl">
+        Es el proyecto final de un curso de cómputo en la nube, en la especialización de Data, Machine Learning e
         Inteligencia Artificial en Google Cloud.
       </p>
 

@@ -60,7 +60,7 @@ export function Inicio() {
   return (
     <>
       <section aria-labelledby="titulo-inicio" className="rounded-2xl bg-gradient-to-br from-marca to-marca-oscuro px-6 py-10 text-white sm:px-10">
-        <p className="text-sm font-semibold uppercase tracking-wide text-blue-100">M-IA · Movilidad con inteligencia artificial</p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-blue-100">M-IA · Movilidad Integrada Accesible</p>
         <h1 id="titulo-inicio" className="mt-2 text-3xl font-bold sm:text-4xl">
           Llegar sin barreras en el transporte de la Ciudad de México
         </h1>
